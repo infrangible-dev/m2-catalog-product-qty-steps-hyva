@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductQtySteps\Block\Product\View\QtySteps;
+use Magento\Framework\Escaper;
+
+/** @var QtySteps $block */
+/** @var Escaper $escaper */
+
+$scriptUrl = $block->getViewFileUrl('Infrangible_CatalogProductQtyStepsHyva::js/qty-steps.js');
+?>
+<?php if ($block->hasQtySteps()): ?>
+    <div hidden
+         data-qty-steps="<?= $escaper->escapeHtmlAttr($block->getQtySteps()) ?>"
+         data-field="qty"
+         data-form="product_addtocart_form"
+         data-product-id="<?= (int)$block->getProduct()?->getId() ?>"
+         data-label="<?= $escaper->escapeHtmlAttr(__('Select the quantity')) ?>"></div>
+    <script src="<?= $escaper->escapeUrl($scriptUrl) ?>"></script>
+<?php endif; ?>

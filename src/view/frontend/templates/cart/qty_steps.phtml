@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductQtySteps\Block\Cart\QtySteps;
+use Magento\Framework\Escaper;
+
+/** @var QtySteps $block */
+/** @var Escaper $escaper */
+?>
+<?php foreach ($block->getItems() as $item): ?>
+    <?php if ($block->hasItemQtySteps($item)): ?>
+        <div hidden
+             data-qty-steps="<?= $escaper->escapeHtmlAttr($block->getItemQtySteps($item)) ?>"
+             data-field="cart[<?= (int)$item->getId() ?>][qty]"
+             data-label="<?= $escaper->escapeHtmlAttr(__('Select the quantity')) ?>"></div>
+    <?php endif; ?>
+<?php endforeach; ?>
