@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.form.content.qty_steps" remove="true"/>
+        <referenceBlock name="product.info.options.wrapper.bottom.qty_steps" remove="true"/>
+        <referenceContainer name="before.body.end">
+            <block class="Infrangible\CatalogProductQtySteps\Block\Product\View\QtySteps" name="infrangible_catalog_product_qty_steps" template="Infrangible_CatalogProductQtyStepsHyva::product/view/qty_steps.phtml"/>
+        </referenceContainer>
+    </body>
+</page>
